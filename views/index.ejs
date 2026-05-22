@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posts</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Posts</h1>
+
+    <form method="POST" action="/posts">
+      <textarea
+        name="content"
+        placeholder="Write something..."
+        rows="3"
+        maxlength="500"
+      ></textarea>
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+      <button type="submit">Post</button>
+    </form>
+
+    <ul class="posts">
+      <% posts.forEach(function(post) { %>
+        <li>
+          <p class="post-content"><%= post.content %></p>
+          <time><%= new Date(post.created_at).toLocaleString() %></time>
+        </li>
+      <% }) %>
+    </ul>
+  </main>
+</body>
+</html>
